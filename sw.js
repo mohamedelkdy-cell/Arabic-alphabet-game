@@ -1,4 +1,4 @@
-const CACHE_NAME = 'badr-app-v1';
+const CACHE_NAME = 'badr-app-v2';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -7,6 +7,8 @@ const urlsToCache = [
   '/data.js',
   '/audio.js',
   '/icon.png',
+  '/icon-192.png',
+  '/icon-512.png',
   '/manifest.json'
 ];
 
