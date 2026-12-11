@@ -1,15 +1,15 @@
-const CACHE_NAME = 'badr-app-v3';
+const CACHE_NAME = 'badr-app-v4';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/game.js',
-  '/data.js',
-  '/audio.js',
-  '/icon.png',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/manifest.json'
+  './',
+  './index.html',
+  './style.css',
+  './game.js',
+  './data.js',
+  './audio.js',
+  './icon.png',
+  './icon-192.png',
+  './icon-512.png',
+  './manifest.json'
 ];
 
 // تثبيت Service Worker والتخزين المؤقت
