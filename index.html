@@ -60,6 +60,15 @@
                     <button class="btn btn-small btn-orange" onclick="nextRound()">➡️ الحرف التالي</button>
                 </div>
             </div>
+            <div id="practicePopup" class="popup-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+                <div class="popup-card">
+                    <button class="popup-close" onclick="closePracticePopup()" aria-label="إغلاق">✕</button>
+                    <div class="popup-emoji">🎉</div>
+                    <h2 class="popup-title" id="popupTitle">أحسنت!</h2>
+                    <p class="popup-text">تحب تتدرب على كتابة الحرف <span class="popup-nowrap"><span id="popupLetter" class="popup-letter"></span>؟</span></p>
+                    <button class="btn btn-green popup-draw" onclick="startDrawingPractice()">✏️ ارسم الحرف</button>
+                </div>
+            </div>
             <div id="fireworks" class="fireworks"></div>
         </div>
 

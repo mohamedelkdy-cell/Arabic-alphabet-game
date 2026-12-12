@@ -18,7 +18,7 @@
     --h: 1vh;                                   /* وحدة ارتفاع الشاشة */
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
-    --top-bar: 58px;                            /* مساحة زر الصوت فوق */
+    --top-bar: 68px;                            /* مساحة زر الصوت فوق */
 }
 
 @supports (height: 1dvh) {
@@ -204,6 +204,7 @@ button {
 /* ---------- شاشة البداية ---------- */
 #menuScreen {
     justify-content: center;
+    padding-top: clamp(14px, calc(var(--h) * 4), 36px);
 }
 
 .title {
@@ -410,6 +411,97 @@ button {
     padding-bottom: 6px;
 }
 
+/* ---------- نافذة "تحب تتدرب؟" ---------- */
+.popup-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 16px);
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.popup-backdrop.hidden {
+    display: none !important;
+}
+
+.popup-card {
+    position: relative;
+    width: min(100%, 360px);
+    padding: 26px 20px 20px;
+    background: #fff;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 8px 0 #CBD5E1, 0 20px 40px rgba(0, 0, 0, 0.3);
+    animation: popIn 0.25s ease-out;
+}
+
+.popup-close {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #F1F5F9;
+    color: #475569;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.popup-close:active {
+    background: #E2E8F0;
+}
+
+.popup-emoji {
+    font-size: 3.2rem;
+    line-height: 1.2;
+}
+
+.popup-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #059669;
+    line-height: 1.3;
+}
+
+.popup-text {
+    margin: 6px 0 18px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.popup-nowrap {
+    white-space: nowrap;
+}
+
+.popup-letter {
+    display: inline-block;
+    padding: 0 0.25em;
+    font-size: 1.8rem;
+    font-weight: 900;
+    line-height: 1.5;
+    color: var(--blue);
+}
+
+.popup-draw {
+    width: 100%;
+    min-height: 58px;
+    font-size: 1.3rem;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
 /* ---------- الألعاب النارية ---------- */
 .fireworks {
     position: fixed;
@@ -445,33 +537,37 @@ button {
 }
 
 .learning-stage {
+    container-type: size;
     flex: 1;
     min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: var(--h);
-    overflow: hidden;
+    gap: 1cqh;
+    padding-top: 2cqh;
 }
 
 .letter-display {
-    font-size: clamp(4.5rem, calc(var(--h) * 19), 9rem);
-    line-height: 1.1;
+    font-size: clamp(4rem, calc(var(--h) * 17), 8rem);
+    font-size: min(32cqh, 60cqw);
+    line-height: 1.6;           /* مساحة للهمزة والنقط فوق الحرف */
     font-weight: 900;
     color: var(--blue);
 }
 
 .word-display {
     font-size: clamp(1.6rem, calc(var(--h) * 5.6), 3rem);
-    line-height: 1.2;
+    font-size: min(10cqh, 14cqw);
+    line-height: 1.4;
     font-weight: 800;
     color: var(--blue-dark);
 }
 
 .emoji-display {
     font-size: clamp(3rem, calc(var(--h) * 12), 6rem);
-    line-height: 1;
+    font-size: min(18cqh, 34cqw);
+    line-height: 1.2;
 }
 
 .image-display:empty {
@@ -481,6 +577,8 @@ button {
 .learning-img {
     width: clamp(90px, calc(var(--h) * 18), 170px);
     height: clamp(90px, calc(var(--h) * 18), 170px);
+    width: min(24cqh, 50cqw);
+    height: min(24cqh, 50cqw);
     object-fit: contain;
 }
 
@@ -594,6 +692,7 @@ button {
 /* ---------- وضع أفقي (تدوير الموبايل) ---------- */
 @media (orientation: landscape) and (max-height: 540px) {
     :root { --top-bar: 6px; }
+    #menuScreen { padding-top: 0; }
 
     .container {
         max-width: 900px;
@@ -620,7 +719,7 @@ button {
 /* ---------- تقليل الحركة ---------- */
 @media (prefers-reduced-motion: reduce) {
     .cloud { animation: none; }
-    .choice-card.wrong, .choice-card.correct { animation: none; }
+    .choice-card.wrong, .choice-card.correct, .popup-card { animation: none; }
 }
 
 /* ---------- تأثير الـ hover للماوس فقط ---------- */

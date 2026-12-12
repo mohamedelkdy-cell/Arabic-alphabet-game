@@ -82,6 +82,7 @@ function backToMenu() {
     hideAllScreens();
     menuScreen.classList.add("active");
     drawingArea.classList.add("hidden");
+    hidePracticePopup();
 }
 
 // إنشاء جولة جديدة
@@ -93,6 +94,7 @@ function createNewRound() {
     }
     // إخفاء منطقة الرسم
     drawingArea.classList.add("hidden");
+    hidePracticePopup();
     // إذا انتهت جميع الحروف المتاحة، أعد تهيئة القائمة
     if (availableLetters.length === 0) {
         initializeLetterPool();
@@ -151,9 +153,9 @@ async function handleChoice(choice, cardElement) {
         showFireworks();
         // تشغيل صوت تشجيعي
         await playCorrectAnswer();
-        // إظهار منطقة الرسم
+        // إظهار نافذة "تحب تتدرب على كتابة الحرف؟"
         setTimeout(() => {
-            showDrawingArea();
+            showPracticePopup();
         }, 500);
     } else {
         // إجابة خاطئة
@@ -183,6 +185,31 @@ function showFireworks() {
             }, 1000);
         }, i * 100);
     }
+}
+
+// نافذة التدريب بعد الإجابة الصحيحة
+function showPracticePopup() {
+    const popup = document.getElementById("practicePopup");
+    if (!popup || !currentLetter) return;
+    document.getElementById("popupLetter").textContent = currentLetter.letter;
+    popup.classList.remove("hidden");
+}
+
+function hidePracticePopup() {
+    const popup = document.getElementById("practicePopup");
+    if (popup) popup.classList.add("hidden");
+}
+
+// "ارسم الحرف": افتح لوحة الرسم
+function startDrawingPractice() {
+    hidePracticePopup();
+    showDrawingArea();
+}
+
+// ✕: مش عايز يرسم، كمّل على حرف جديد
+function closePracticePopup() {
+    hidePracticePopup();
+    createNewRound();
 }
 
 // إظهار منطقة الرسم
