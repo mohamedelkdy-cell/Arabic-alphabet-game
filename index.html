@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>تعلم الحروف العربية</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +12,7 @@
     <link rel="icon" type="image/png" href="icon.png">
     <link rel="apple-touch-icon" href="icon-192.png">
     <meta name="theme-color" content="#2563EB">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="بدر">
@@ -26,14 +27,12 @@
 
     <!-- الحاوية الرئيسية -->
     <div class="container">
-        <!-- العنوان -->
-        <h1 class="title">تعلم الحروف العربية</h1>
-        <div class="main-screen-icon">📚</div>
-
         <button id="musicToggle" class="music-toggle" title="تشغيل/إيقاف الموسيقى">🔇</button>
 
         <!-- شاشة البداية -->
         <div id="menuScreen" class="screen active">
+            <h1 class="title">تعلم الحروف العربية</h1>
+            <div class="main-screen-icon">📚</div>
             <div class="menu-buttons main-menu-buttons">
                 <button class="btn btn-orange" onclick="startGame(true)">🎮 لعبة الاختيار</button>
                 <button class="btn btn-blue" onclick="startLearning()">📖 تعلم الحروف</button>
@@ -67,16 +66,18 @@
         <!-- شاشة التعلم -->
         <div id="learningScreen" class="screen">
             <div class="learning-content">
-                <div class="letter-display" id="learningLetter"></div>
-                <div class="word-display" id="learningWord"></div>
-                <div class="emoji-display" id="learningEmoji"></div>
-                <div class="image-display" id="learningImage"></div>
+                <div class="learning-stage">
+                    <div class="letter-display" id="learningLetter"></div>
+                    <div class="word-display" id="learningWord"></div>
+                    <div class="emoji-display" id="learningEmoji"></div>
+                    <div class="image-display" id="learningImage"></div>
+                </div>
                 <div class="controls">
                     <button class="btn btn-orange" onclick="playLearningLetter()">🔊 استمع للحرف</button>
                     <button class="btn btn-green" onclick="playLearningWord()">🔉 استمع للكلمة</button>
-                    <button class="btn btn-blue" onclick="previousLetter()">⬅️ السابق</button>
-                    <button class="btn btn-blue" onclick="nextLetter()">➡️ التالي</button>
-                    <button class="btn btn-red" onclick="backToMenu()">🏠 القائمة</button>
+                    <button class="btn btn-blue btn-prev" onclick="previousLetter()">➡️ السابق</button>
+                    <button class="btn btn-blue btn-next" onclick="nextLetter()">⬅️ التالي</button>
+                    <button class="btn btn-red btn-home" onclick="backToMenu()">🏠 القائمة</button>
                 </div>
             </div>
         </div>
