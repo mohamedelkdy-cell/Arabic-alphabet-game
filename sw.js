@@ -1,13 +1,16 @@
-const CACHE_NAME = 'badr-app-v1';
+const CACHE_NAME = 'badr-app-v2';
+// مسارات نسبية عشان تشتغل على GitHub Pages (الموقع تحت /Arabic-alphabet-game/) وعلى أي دومين
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/game.js',
-  '/data.js',
-  '/audio.js',
-  '/icon.png',
-  '/manifest.json'
+  './',
+  './index.html',
+  './style.css',
+  './game.js',
+  './data.js',
+  './audio.js',
+  './icon.png',
+  './icon-192.png',
+  './icon-512.png',
+  './manifest.json'
 ];
 
 // تثبيت Service Worker والتخزين المؤقت
